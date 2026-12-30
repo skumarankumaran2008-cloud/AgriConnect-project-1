@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "macros.html" import action %}
+{% block content %}
+<h2>Applications Received</h2>
+<div class="table-wrap"><table>
+  <tr><th>Job</th><th>Work date</th><th>Worker</th><th>Mobile</th><th>From</th><th>Status</th><th>Action</th></tr>
+  {% for a in applications %}
+  <tr>
+    <td>{{ a.title }}</td><td>{{ a.job_date.strftime('%d-%m-%Y') }}</td><td>{{ a.worker }}</td>
+    <td>{{ a.phone }}</td><td>{{ a.worker_location }}</td>
+    <td><span class="badge {{ a.status }}">{{ a.status }}</span></td>
+    <td>
+      {% if a.status != 'accepted' %}{{ action(url_for('farmer.update_application', app_id=a.id, status='accepted'), 'Accept') }}{% endif %}
+      {% if a.status != 'rejected' %}{{ action(url_for('farmer.update_application', app_id=a.id, status='rejected'), 'Reject', 'btn-danger') }}{% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7">No applications yet.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

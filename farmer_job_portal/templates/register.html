@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card form-card">
+  <h2>{{ role|title }} Registration</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Full name
+    <input name="name" value="{{ form.name }}" required minlength="3" maxlength="100"></label>
+  <label>Mobile number
+    <input name="phone" type="tel" value="{{ form.phone }}" required pattern="[6-9][0-9]{9}" maxlength="10"
+           placeholder="e.g. 9876543210" title="10-digit mobile number starting with 6-9"></label>
+  <label>Village / Town
+    <input name="location" value="{{ form.location }}" required minlength="2" maxlength="100"></label>
+  <label>Password (8+ characters, letters and numbers)
+    <input name="password" id="password" type="password" required minlength="8"
+           pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}"
+           title="At least 8 characters with both letters and numbers"></label>
+  <label>Confirm password
+    <input name="confirm_password" id="confirm_password" type="password" required></label>
+  <button class="btn">Register</button>
+  <p>Already registered? <a href="{{ url_for('auth.login', role=role) }}">Log in</a></p>
+</form>
+{% endblock %}

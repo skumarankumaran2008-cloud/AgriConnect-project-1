@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Farm work, found close to home</h1>
+  <p>Farmers post agricultural jobs. Workers find them, apply, and track the reply.</p>
+  <div class="actions">
+    <a class="btn btn-light" href="{{ url_for('auth.login', role='farmer') }}">👨‍🌾 Farmer Login</a>
+    <a class="btn btn-outline" href="{{ url_for('auth.login', role='worker') }}">🧑‍🔧 Worker Login</a>
+  </div>
+</section>
+
+<section class="grid stats">
+  <div class="card"><strong>{{ stats.farmers }}</strong>Farmers</div>
+  <div class="card"><strong>{{ stats.workers }}</strong>Workers</div>
+  <div class="card"><strong>{{ stats.jobs }}</strong>Open jobs</div>
+</section>
+
+<h2>How it works</h2>
+<section class="grid">
+  <div class="card"><h3>1. Register</h3><p>Create a farmer or worker account with your mobile number.</p></div>
+  <div class="card"><h3>2. Post or search</h3><p>Farmers post work. Workers search by location.</p></div>
+  <div class="card"><h3>3. Connect</h3><p>The farmer accepts an application and both sides get in touch.</p></div>
+</section>
+{% endblock %}

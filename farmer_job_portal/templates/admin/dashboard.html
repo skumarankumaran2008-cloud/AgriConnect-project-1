@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "macros.html" import action %}
+{% block content %}
+<h2>Admin Panel</h2>
+
+{% for label, table, users in [('Farmers', 'farmers', farmers), ('Workers', 'workers', workers)] %}
+<h3>{{ label }} ({{ users|length }})</h3>
+<div class="table-wrap"><table>
+  <tr><th>Name</th><th>Mobile</th><th>Location</th><th>Status</th><th>Action</th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.name }}</td><td>{{ u.phone }}</td><td>{{ u.location }}</td>
+    <td><span class="badge {{ 'open' if u.is_active else 'closed' }}">{{ 'active' if u.is_active else 'blocked' }}</span></td>
+    <td>{{ action(url_for('admin.toggle_user', table=table, item_id=u.id), 'Block' if u.is_active else 'Unblock') }}
+        {{ action(url_for('admin.delete', table=table, item_id=u.id), 'Delete', 'btn-danger', 'Delete this account and all its records?') }}</td>
+  </tr>
+  {% else %}<tr><td colspan="5">No records.</td></tr>{% endfor %}
+</table></div>
+{% endfor %}
+
+<h3>Jobs ({{ jobs|length }})</h3>
+<div class="table-wrap"><table>
+  <tr><th>Title</th><th>Farmer</th><th>Location</th><th>Salary</th><th>Date</th><th>Filled</th><th>Status</th><th>Action</th></tr>
+  {% for j in jobs %}
+  <tr>
+    <td>{{ j.title }}</td><td>{{ j.farmer }}</td><td>{{ j.location }}</td><td>₹{{ j.salary }}</td>
+    <td>{{ j.job_date.strftime('%d-%m-%Y') }}</td><td>{{ j.filled }} / {{ j.workers_needed }}</td>
+    <td><span class="badge {{ j.status }}">{{ j.status }}</span></td>
+    <td>{{ action(url_for('admin.toggle_job', item_id=j.id), 'Close' if j.status == 'open' else 'Reopen') }}
+        {{ action(url_for('admin.delete', table='jobs', item_id=j.id), 'Delete', 'btn-danger', 'Delete this job?') }}</td>
+  </tr>
+  {% else %}<tr><td colspan="8">No records.</td></tr>{% endfor %}
+</table></div>
+
+<h3>Applications ({{ applications|length }})</h3>
+<div class="table-wrap"><table>
+  <tr><th>Worker</th><th>Job</th><th>Status</th><th>Action</th></tr>
+  {% for a in applications %}
+  <tr>
+    <td>{{ a.worker }}</td><td>{{ a.title }}</td><td><span class="badge {{ a.status }}">{{ a.status }}</span></td>
+    <td>{% if a.status != 'accepted' %}{{ action(url_for('admin.update_application', item_id=a.id, status='accepted'), 'Accept') }}{% endif %}
+        {% if a.status != 'rejected' %}{{ action(url_for('admin.update_application', item_id=a.id, status='rejected'), 'Reject') }}{% endif %}
+        {{ action(url_for('admin.delete', table='applications', item_id=a.id), 'Delete', 'btn-danger', 'Delete this application?') }}</td>
+  </tr>
+  {% else %}<tr><td colspan="4">No records.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

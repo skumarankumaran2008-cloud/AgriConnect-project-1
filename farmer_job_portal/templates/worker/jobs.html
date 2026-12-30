@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import action %}
+{% block content %}
+<h2>Available Jobs</h2>
+<form method="get" class="search">
+  <input name="location" value="{{ location }}" placeholder="Search by location" maxlength="100">
+  <button class="btn">Search</button>
+  <a class="btn btn-outline-green" href="{{ url_for('worker.dashboard') }}">Clear</a>
+</form>
+<div class="grid">
+  {% for job in jobs %}
+  <article class="card">
+    <h3>{{ job.title }}</h3>
+    <p>📍 {{ job.location }}<br>💰 ₹{{ job.salary }} per day<br>📅 {{ job.job_date.strftime('%d-%m-%Y') }}<br>
+       👨‍🌾 {{ job.farmer }}<br>👥 {{ job.filled }} of {{ job.workers_needed }} places filled</p>
+    {% if job.description %}<p>{{ job.description }}</p>{% endif %}
+    {% if job.my_status %}
+      <span class="badge {{ job.my_status }}">Applied: {{ job.my_status }}</span>
+    {% elif job.filled >= job.workers_needed %}
+      <span class="badge closed">Full</span>
+    {% else %}
+      {{ action(url_for('worker.apply', job_id=job.id), 'Apply') }}
+    {% endif %}
+  </article>
+  {% else %}
+    <p>No jobs found. Try another location.</p>
+  {% endfor %}
+</div>
+{% endblock %}

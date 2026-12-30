@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Farmer Job Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="{{ url_for('home') }}">🌾 Farmer Job Portal</a>
+    <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      {% if session.role == 'farmer' %}
+        <a href="{{ url_for('farmer.dashboard') }}">My Jobs</a>
+        <a href="{{ url_for('farmer.post_job') }}">Post Job</a>
+        <a href="{{ url_for('farmer.applications') }}">Applications</a>
+      {% elif session.role == 'worker' %}
+        <a href="{{ url_for('worker.dashboard') }}">Find Jobs</a>
+        <a href="{{ url_for('worker.applications') }}">My Applications</a>
+      {% elif session.role == 'admin' %}
+        <a href="{{ url_for('admin.dashboard') }}">Admin Panel</a>
+      {% else %}
+        <a href="{{ url_for('auth.login', role='farmer') }}">Farmer Login</a>
+        <a href="{{ url_for('auth.login', role='worker') }}">Worker Login</a>
+        <a href="{{ url_for('auth.login', role='admin') }}">Admin</a>
+      {% endif %}
+      {% if session.role %}
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-light">Logout ({{ session.name }})</button>
+        </form>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>Farmer Job Portal · College Mini Project</footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

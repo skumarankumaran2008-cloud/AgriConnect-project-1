@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card form-card">
+  <h2>Post an Agricultural Job</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Job title
+    <input name="title" value="{{ form.title }}" required minlength="3" maxlength="100" placeholder="Paddy harvesting"></label>
+  <label>Location
+    <input name="location" value="{{ form.location }}" required minlength="2" maxlength="100"></label>
+  <label>Salary per day (₹)
+    <input name="salary" type="number" value="{{ form.salary }}" required min="1" max="1000000" step="0.01"></label>
+  <label>Work date
+    <input name="job_date" type="date" value="{{ form.job_date }}" required min="{{ today }}"></label>
+  <label>Number of workers
+    <input name="workers_needed" type="number" value="{{ form.workers_needed }}" required min="1" max="500"></label>
+  <label>Description (optional)
+    <textarea name="description" maxlength="500" rows="3">{{ form.description }}</textarea></label>
+  <button class="btn">Post Job</button>
+</form>
+{% endblock %}

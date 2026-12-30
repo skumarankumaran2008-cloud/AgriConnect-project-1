@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card form-card">
+  <h2>{{ role|title }} Login</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>{{ 'Username' if role == 'admin' else 'Mobile number' }}
+    <input name="username" value="{{ username }}" required></label>
+  <label>Password
+    <input name="password" type="password" required></label>
+  <button class="btn">Log in</button>
+  {% if role != 'admin' %}
+    <p>New here? <a href="{{ url_for('auth.register', role=role) }}">Register as {{ role }}</a></p>
+  {% endif %}
+</form>
+{% endblock %}

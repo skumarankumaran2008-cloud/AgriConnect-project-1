@@ -1,0 +1,7 @@
+{# A button that sends a POST request. "confirm" shows a yes/no box first. #}
+{% macro action(url, label, style='', confirm='') %}
+<form method="post" action="{{ url }}" class="inline" {% if confirm %}data-confirm="{{ confirm }}"{% endif %}>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn btn-small {{ style }}">{{ label }}</button>
+</form>
+{% endmacro %}

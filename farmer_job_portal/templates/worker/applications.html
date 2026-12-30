@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Applications</h2>
+<div class="table-wrap"><table>
+  <tr><th>Job</th><th>Location</th><th>Salary</th><th>Work date</th><th>Farmer</th><th>Status</th></tr>
+  {% for a in applications %}
+  <tr>
+    <td>{{ a.title }}</td><td>{{ a.location }}</td><td>₹{{ a.salary }}</td>
+    <td>{{ a.job_date.strftime('%d-%m-%Y') }}</td>
+    <td>{{ a.farmer }}{% if a.status == 'accepted' %}<br>📞 {{ a.farmer_phone }}{% endif %}</td>
+    <td><span class="badge {{ a.status }}">{{ a.status }}</span></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">You have not applied for any jobs yet.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}
