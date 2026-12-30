@@ -113,3 +113,29 @@ cd agriconnect
 python -m http.server 8000
 ```
 Then open **http://127.0.0.1:8000**.
+
+## Deployment
+
+### Static Site (`agriconnect/`) on GitHub Pages
+A GitHub Actions workflow is included at [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+
+1. Go to your repository on GitHub → **Settings** → **Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Open the **Actions** tab and run **Deploy agriconnect to GitHub Pages** (it also runs automatically on future pushes to `main` touching `agriconnect/`).
+4. Once green, your live site will be available at:
+   `https://skumarankumaran2008-cloud.github.io/AgriConnect-project-1/`
+
+### Full-Stack Flask + MySQL App (`farmer_job_portal/`)
+Deployment configs are included for **Render** (`render.yaml`) and **Railway / Procfile hosts** (`farmer_job_portal/Procfile`, `gunicorn` in `farmer_job_portal/requirements.txt`).
+
+1. **Create a hosted MySQL database** (for example on Railway MySQL, Aiven, or TiDB Cloud) and import `farmer_job_portal/database/schema.sql`.
+2. **Deploy on Render** using [`render.yaml`](render.yaml):
+   - Go to https://dashboard.render.com → **New** → **Blueprint** and select `skumarankumaran2008-cloud/AgriConnect-project-1`.
+   - Render auto-configures `SECRET_KEY`, `FLASK_DEBUG=0`, and `SESSION_COOKIE_SECURE=1`.
+   - Fill in `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` with your hosted MySQL details.
+   - *(On Railway instead: set the service root directory to `farmer_job_portal`, start command `gunicorn app:app`, and add the same environment variables.)*
+3. **Create the admin account** once the database is connected:
+   ```bash
+   python create_admin.py
+   ```
+   (Run from the host's Shell tab, or locally with your hosted MySQL credentials in `.env`.)

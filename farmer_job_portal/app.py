@@ -19,6 +19,7 @@ def create_app():
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY") or secrets.token_hex(32)
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["SESSION_COOKIE_SECURE"] = os.getenv("SESSION_COOKIE_SECURE", "0") == "1"
 
     app.teardown_appcontext(close_db)
     for blueprint in (auth_bp, farmer_bp, worker_bp, admin_bp):
